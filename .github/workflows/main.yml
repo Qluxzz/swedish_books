@@ -16,20 +16,44 @@ jobs:
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/cache-elm
 
+      - name: Compute content cache key
+        id: content-cache-key
+        run: echo "key=content-v1-${{ hashFiles('books.db', 'frontend/content/**', 'frontend/shared/elm/**', 'frontend/shared/tasks/**', 'frontend/scripts/normalize-output.mjs', 'frontend/scripts/assemble-site.mjs', 'frontend/scripts/prepare-assets.mjs', 'frontend/elm-tooling.json', 'package.json', 'package-lock.json') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore content build cache
+        id: content-cache
+        uses: actions/cache/restore@v6
+        continue-on-error: true
+        with:
+          path: frontend/content/dist
+          key: ${{ steps.content-cache-key.outputs.key }}
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Build page
-        run: npm run build > /dev/null
+      - name: Build content pages
+        if: steps.content-cache.outputs.cache-hit != 'true'
+        run: npm run build:content > /dev/null
 
-      - name: Clean js assets from build
-        run: cd frontend && bash remove-js-assets.sh
+      - name: Save content build cache
+        if: steps.content-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: frontend/content/dist
+          key: ${{ steps.content-cache-key.outputs.key }}
+
+      - name: Build homepage
+        run: npm run build:home > /dev/null
+
+      - name: Assemble site
+        run: npm run assemble
 
       - name: Upload production artifacts
         uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages
-          path: frontend/dist
+          path: site
 
   # Deploy job
   deploy:

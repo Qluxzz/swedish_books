@@ -24,7 +24,9 @@ If anything fails during this, Goodreads start returning 503 because you're gett
 
 After this process is done, run `npm run import` which create SQLite database that is used by elm-pages.
 
-Run `npm start` which starts the development server on [http://localhost:1234](http://localhost:1234)
+Run `npm start` to build the complete static site and serve it on [http://localhost:1234](http://localhost:1234)
+
+For app-specific development servers, run `npm run dev:home` for the homepage app or `npm run dev:content` for the content app.
 
 # Testing
 

@@ -9,6 +9,15 @@ dist/
 .elm-pages/
 codegen/
 
+# Assembled site and generated app assets
+site/
+frontend/homepage/public/style.css
+frontend/homepage/public/star.svg
+frontend/homepage/public/assets/
+frontend/content/public/style.css
+frontend/content/public/star.svg
+frontend/content/public/assets/
+
 # Playwright
 test-results/
 playwright-report/

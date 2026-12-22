@@ -49,12 +49,16 @@ export default defineConfig({
     // },
   ],
 
-  /* Run your local dev server before starting the tests */
+  /* Build and serve the assembled site before starting the tests */
   webServer: {
-    command: "npm start & npx wait-on http://localhost:1234",
+    command: "npm run build && npm run serve:site",
     url: "http://localhost:1234/",
     reuseExistingServer: !process.env.CI,
     stdout: "pipe",
     stderr: "pipe",
+    env: {
+      BASE_PATH: "",
+      PORT: "1234",
+    },
   },
 })
