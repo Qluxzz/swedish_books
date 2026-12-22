@@ -230,9 +230,13 @@ const parsedTitlesPerYear: { year: number; titles: Release[] }[] = []
 let goodreadsRateLimitTimer: NodeJS.Timeout
 const GOODREADS_RATE_LIMIT_TIMEOUT = 30_000
 
-sparqlQueue.on(
+sparqlQueue.addEventListener(
   "completed",
-  ({ year, data }: { year: number; data: SparqlResponse | null }) => {
+  (event) => {
+    const { year, data } = event.detail as {
+      year: number
+      data: SparqlResponse | null
+    }
     if (!data) return
 
     log(`${year}: Finished loading data from SPARQL endpoint`)
@@ -279,9 +283,13 @@ const logRemainingGoodreadsRequests = setInterval(() => {
 }, 10_000)
 
 const goodreads = new Map<string, Goodreads>()
-goodReadsQueue.on(
+goodReadsQueue.addEventListener(
   "completed",
-  (data: { work: string; goodreads: Goodreads | null }) => {
+  (event) => {
+    const data = event.detail as {
+      work: string
+      goodreads: Goodreads | null
+    }
     if (data.goodreads) goodreads.set(data.work, data.goodreads)
   }
 )

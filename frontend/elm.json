@@ -5,7 +5,7 @@
         "app",
         ".elm-pages"
     ],
-    "elm-version": "0.19.1",
+    "elm-version": "0.19.3",
     "dependencies": {
         "direct": {
             "avh4/elm-color": "1.0.0",
@@ -14,7 +14,7 @@
             "dillonkearns/elm-date-or-date-time": "2.0.0",
             "dillonkearns/elm-form": "3.1.0",
             "dillonkearns/elm-markdown": "7.0.1",
-            "dillonkearns/elm-pages": "12.3.0",
+            "dillonkearns/elm-pages": "12.4.0",
             "elm/browser": "1.0.2",
             "elm/bytes": "1.0.8",
             "elm/core": "1.0.5",
@@ -31,7 +31,7 @@
             "elm-explorations/test": "2.2.1",
             "jluckyiv/elm-utc-date-strings": "1.0.0",
             "justinmimbs/date": "4.1.0",
-            "mdgriffith/elm-codegen": "5.2.0",
+            "mdgriffith/elm-codegen": "6.0.3",
             "miniBill/elm-codec": "2.3.1",
             "noahzgordon/elm-color-extra": "1.0.2",
             "pithub/elm-parser-bug-workaround": "1.0.0",
